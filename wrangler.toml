@@ -1,22 +1,17 @@
 name = "crypto-swing-bot"
 main = "src/index.ts"
-compatibility_date = "2026-11-01"
+compatibility_date = "2025-11-01"
+keep_vars = true
 
-# Workers Paid plan: allows 2-minute CPU bursts for multi-coin 4H backtests
-[limits]
-cpu_ms = 120000
-
-# Runs every 4 hours on the hour (00:00, 04:00, 08:00, 12:00, 16:00, 20:00 UTC)
 [triggers]
 crons = ["0 */4 * * *"]
-
-# Cloudflare Workers AI binding for News Veto & Hunter Thesis Cards
-[ai]
-binding = "AI"
-
-# Bind BOT_KV right inside Cloudflare Dashboard -> Settings -> Bindings -> Add KV Namespace
-# (Variable name: BOT_KV). No manual ID editing needed here!
 
 [vars]
 PAPER_MODE = "true"
 FEE_RATE = "0.0025"
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "BOT_KV"
