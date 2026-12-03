@@ -1,4 +1,4 @@
-// Crypto Swing Bot v7 — Self-Learning Edition — Zero-Dependency Cloudflare Worker
+// Crypto Swing Bot v8 — Self-Learning Edition — Zero-Dependency Cloudflare Worker
 // No heavy npm packages (ccxt removed): native Kraken REST + Web Crypto API + DexScreener + RugCheck + Workers AI
 
 const ICON_PNG_B64 = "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";
@@ -143,6 +143,39 @@ interface HunterClosedTrade {
   postMortem: string;
 }
 
+interface ShadowResult {
+  time: string;
+  symbol: string;
+  side: 'LONG' | 'SHORT' | 'BOUNCE' | 'MOONSHOT';
+  strategy: string;
+  returnPct: number;
+  win: boolean;
+  note: string;
+}
+
+interface HunterShadowBet {
+  id: string;
+  chain: string;
+  symbol: string;
+  tokenAddress: string;
+  pairAddress: string;
+  entryPrice: number;
+  currentPrice: number;
+  highestPrice: number;
+  liqK: number;
+  buyRatio: number;
+  strategy: string;
+  openedAt: string;
+}
+
+interface HunterSighting {
+  symbol: string;
+  price: number;
+  chg24: number;
+  liqK: number;
+  status: string;
+}
+
 interface HunterState {
   enabled: boolean;
   cashUsd: number;
@@ -151,6 +184,79 @@ interface HunterState {
   minLiquidityUsd: number;
   slots: HunterSlot[];
   closed: HunterClosedTrade[];
+  shadowBets: HunterShadowBet[];
+  shadowHistory: ShadowResult[];
+  learningCurve: number[];
+  sightings: HunterSighting[];
+  shadowInsights: string[];
+  lastScan: string;
+  lastSummary: string;
+}
+
+interface BearSlot {
+  id: string;
+  symbol: string;
+  side: 'SHORT' | 'BOUNCE';
+  strategy: string;
+  entryPrice: number;
+  currentPrice: number;
+  targetPrice: number;
+  stopPrice: number;
+  costUsd: number;
+  reason: string;
+  openedAt: string;
+}
+
+interface BearClosedTrade {
+  symbol: string;
+  side: 'SHORT' | 'BOUNCE';
+  strategy: string;
+  openedAt: string;
+  closedAt: string;
+  pnlUsd: number;
+  returnPct: number;
+  note: string;
+}
+
+interface BearShadowBet {
+  id: string;
+  symbol: string;
+  side: 'SHORT' | 'BOUNCE';
+  strategy: 'shortTrend' | 'shortReject' | 'bounceOversold' | 'bouncePop';
+  entryPrice: number;
+  currentPrice: number;
+  targetPct: number;
+  stopPct: number;
+  reason: string;
+  openedAt: string;
+}
+
+interface BearSighting {
+  symbol: string;
+  price: number;
+  rsi: number;
+  trend: string;
+  signal: string;
+}
+
+interface BearState {
+  enabled: boolean;
+  cashUsd: number;
+  slotSizeUsd: number;
+  maxSlots: number;
+  slots: BearSlot[];
+  closed: BearClosedTrade[];
+  shadowBets: BearShadowBet[];
+  shadowHistory: ShadowResult[];
+  learningCurve: number[];
+  weights: {
+    shortTrend: number;
+    shortReject: number;
+    bounceOversold: number;
+    bouncePop: number;
+  };
+  sightings: BearSighting[];
+  insights: string[];
   lastScan: string;
   lastSummary: string;
 }
@@ -196,8 +302,35 @@ const DEFAULT_HUNTER: HunterState = {
   minLiquidityUsd: 50000,
   slots: [],
   closed: [],
+  shadowBets: [],
+  shadowHistory: [],
+  learningCurve: [],
+  sightings: [],
+  shadowInsights: ['Hidden practice lab ready — scans Solana every 15 minutes without touching your $100 bank.'],
   lastScan: 'Never',
   lastSummary: 'Waiting for first Hunter scan.',
+};
+
+const DEFAULT_BEAR: BearState = {
+  enabled: true,
+  cashUsd: 100,
+  slotSizeUsd: 25,
+  maxSlots: 4,
+  slots: [],
+  closed: [],
+  shadowBets: [],
+  shadowHistory: [],
+  learningCurve: [],
+  weights: {
+    shortTrend: 55,
+    shortReject: 55,
+    bounceOversold: 50,
+    bouncePop: 50,
+  },
+  sightings: [],
+  insights: ['Down-market practice lab ready — watches for shorts and quick bounces every 15 minutes.'],
+  lastScan: 'Never',
+  lastSummary: 'Waiting for first Bear scan.',
 };
 
 // In-memory fallback so the app NEVER crashes even before BOT_KV is bound
@@ -221,16 +354,51 @@ async function saveCore(env: Env, state: CoreState) {
   if (env.BOT_KV) await env.BOT_KV.put('STATE', JSON.stringify(state));
 }
 
+let MEM_BEAR: BearState | null = null;
+
 async function loadHunter(env: Env): Promise<HunterState> {
   if (!env.BOT_KV) return MEM_HUNTER ? structuredClone(MEM_HUNTER) : structuredClone(DEFAULT_HUNTER);
   const raw = await env.BOT_KV.get('HUNTER_STATE');
   if (!raw) return structuredClone(DEFAULT_HUNTER);
-  return { ...structuredClone(DEFAULT_HUNTER), ...JSON.parse(raw) };
+  const parsed = JSON.parse(raw);
+  return {
+    ...structuredClone(DEFAULT_HUNTER),
+    ...parsed,
+    shadowBets: Array.isArray(parsed.shadowBets) ? parsed.shadowBets : [],
+    shadowHistory: Array.isArray(parsed.shadowHistory) ? parsed.shadowHistory : [],
+    learningCurve: Array.isArray(parsed.learningCurve) ? parsed.learningCurve : [],
+    sightings: Array.isArray(parsed.sightings) ? parsed.sightings : [],
+    shadowInsights: Array.isArray(parsed.shadowInsights) && parsed.shadowInsights.length ? parsed.shadowInsights : DEFAULT_HUNTER.shadowInsights,
+  };
 }
 
 async function saveHunter(env: Env, state: HunterState) {
   MEM_HUNTER = structuredClone(state);
   if (env.BOT_KV) await env.BOT_KV.put('HUNTER_STATE', JSON.stringify(state));
+}
+
+async function loadBear(env: Env): Promise<BearState> {
+  if (!env.BOT_KV) return MEM_BEAR ? structuredClone(MEM_BEAR) : structuredClone(DEFAULT_BEAR);
+  const raw = await env.BOT_KV.get('BEAR_STATE');
+  if (!raw) return structuredClone(DEFAULT_BEAR);
+  const parsed = JSON.parse(raw);
+  return {
+    ...structuredClone(DEFAULT_BEAR),
+    ...parsed,
+    weights: { ...DEFAULT_BEAR.weights, ...(parsed.weights || {}) },
+    slots: Array.isArray(parsed.slots) ? parsed.slots : [],
+    closed: Array.isArray(parsed.closed) ? parsed.closed : [],
+    shadowBets: Array.isArray(parsed.shadowBets) ? parsed.shadowBets : [],
+    shadowHistory: Array.isArray(parsed.shadowHistory) ? parsed.shadowHistory : [],
+    learningCurve: Array.isArray(parsed.learningCurve) ? parsed.learningCurve : [],
+    sightings: Array.isArray(parsed.sightings) ? parsed.sightings : [],
+    insights: Array.isArray(parsed.insights) && parsed.insights.length ? parsed.insights : DEFAULT_BEAR.insights,
+  };
+}
+
+async function saveBear(env: Env, state: BearState) {
+  MEM_BEAR = structuredClone(state);
+  if (env.BOT_KV) await env.BOT_KV.put('BEAR_STATE', JSON.stringify(state));
 }
 
 // --- SELF-LEARNING BRAIN & TRADE JOURNAL (v7) ---
@@ -516,7 +684,7 @@ async function krakenPrivate(env: Env, endpoint: string, params: Record<string, 
 }
 
 // Returns [timestampMs, open, high, low, close, volume]
-async function fetchOHLCV(symbol: string, intervalMin: 240 | 1440, sinceSec?: number): Promise<number[][]> {
+async function fetchOHLCV(symbol: string, intervalMin: 15 | 60 | 240 | 1440, sinceSec?: number): Promise<number[][]> {
   const pair = toKrakenPair(symbol);
   const params: Record<string, string | number> = { pair, interval: intervalMin };
   if (sinceSec) params.since = Math.floor(sinceSec);
@@ -698,7 +866,7 @@ async function sendAlert(
   if (env.NTFY_TOPIC) {
     try {
       const headers: Record<string, string> = {
-        Title: opts.title || (opts.urgent ? 'A+ High-Conviction Setup!' : 'Crypto Swing Bot v7'),
+        Title: opts.title || (opts.urgent ? 'A+ High-Conviction Setup!' : 'Crypto Swing Bot v8'),
         Priority: opts.urgent ? '5' : '3',
       };
       if (opts.clickUrl) headers['Click'] = opts.clickUrl;
@@ -1115,6 +1283,231 @@ async function runCoreCycle(env: Env, appOrigin?: string): Promise<CoreState> {
   }
 }
 
+
+// --- HELPER: Rolling Win Rate Snapshot ---
+function pushLearningPoint(curve: number[], history: ShadowResult[]) {
+  if (!history.length) return;
+  const recent = history.slice(0, 12);
+  const wins = recent.filter(r => r.win).length;
+  const wr = Math.round((wins / recent.length) * 100);
+  curve.push(wr);
+  if (curve.length > 30) curve.splice(0, curve.length - 30);
+}
+
+// --- BEAR BOT: DOWN-MARKET SPECIALIST (SHORTS + QUICK BOUNCES + QUIET SHADOW LAB) ---
+async function runBearCycle(env: Env): Promise<BearState> {
+  const bear = await loadBear(env);
+  bear.lastScan = new Date().toISOString();
+  if (!bear.enabled) {
+    await saveBear(env, bear);
+    return bear;
+  }
+
+  const coins = ['BTC/USDT', 'ETH/USDT', 'SOL/USDT', 'AVAX/USDT'];
+  const prices: Record<string, { price: number; ema20: number; ema50: number; rsi: number; chg1h: number }> = {};
+  bear.sightings = [];
+
+  try {
+    // 1. Fetch fresh 1H candles for all 4 coins (4 Kraken calls total)
+    for (const sym of coins) {
+      try {
+        const candles = await fetchOHLCV(sym, 60);
+        if (candles.length < 55) continue;
+        const recent = candles.slice(-60);
+        const closes = recent.map(c => c[4]);
+        const price = closes[closes.length - 1];
+        const prev = closes[closes.length - 2] || price;
+        const ema20 = calcEMA(closes, 20);
+        const ema50 = calcEMA(closes, 50);
+        const rsi = calcRSI(closes, 14);
+        const chg1h = ((price - prev) / prev) * 100;
+        prices[sym] = { price, ema20, ema50, rsi, chg1h };
+
+        const trend = price < ema20 && ema20 < ema50 ? 'Downtrend' : price > ema20 && ema20 > ema50 ? 'Uptrend' : 'Choppy';
+        let signal = 'Watching';
+        if (price < ema20 && ema20 < ema50 && rsi >= 48 && rsi <= 68) signal = 'SHORT Rally';
+        else if (price < ema20 && chg1h < -0.6 && rsi > 35) signal = 'SHORT Drop';
+        else if (rsi <= 32) signal = 'BOUNCE Oversold';
+        else if (rsi <= 40 && chg1h > 0.4) signal = 'BOUNCE Reversal';
+
+        bear.sightings.push({ symbol: sym.replace('/USDT', ''), price, rsi: Math.round(rsi), trend, signal });
+      } catch {}
+    }
+
+    // 2. Grade & Update Active Shadow Practice Bets (Does NOT affect Bear's $100 bank)
+    const keepShadows: BearShadowBet[] = [];
+    let closedAnyShadow = false;
+    for (const sb of bear.shadowBets) {
+      const info = prices[sb.symbol];
+      if (!info) { keepShadows.push(sb); continue; }
+      sb.currentPrice = info.price;
+      const rawPct = ((info.price - sb.entryPrice) / sb.entryPrice) * 100;
+      const movePct = sb.side === 'SHORT' ? -rawPct : rawPct;
+      const ageHrs = (Date.now() - new Date(sb.openedAt).getTime()) / 3600000;
+
+      if (movePct >= sb.targetPct || movePct <= -sb.stopPct || ageHrs >= 10) {
+        const win = movePct > 0.15;
+        const netPct = Number((movePct - 0.2).toFixed(2));
+        bear.shadowHistory.unshift({
+          time: bear.lastScan,
+          symbol: sb.symbol.replace('/USDT', ''),
+          side: sb.side,
+          strategy: sb.strategy,
+          returnPct: netPct,
+          win,
+          note: movePct >= sb.targetPct ? `Hit +${sb.targetPct}% target` : movePct <= -sb.stopPct ? `Stopped at -${sb.stopPct}%` : `10h time exit (${netPct >= 0 ? '+' : ''}${netPct}%)`,
+        });
+        // Nudge strategy weight up or down
+        const delta = win ? 3 : -3;
+        bear.weights[sb.strategy] = Math.max(15, Math.min(90, bear.weights[sb.strategy] + delta));
+        closedAnyShadow = true;
+      } else {
+        keepShadows.push(sb);
+      }
+    }
+    bear.shadowBets = keepShadows;
+
+    // 3. Open New Hidden Shadow Practice Bets (up to 6 active at once)
+    for (const sym of coins) {
+      if (bear.shadowBets.length >= 6) break;
+      const info = prices[sym];
+      if (!info) continue;
+      if (bear.shadowBets.some(b => b.symbol === sym)) continue;
+
+      let side: 'SHORT' | 'BOUNCE' | null = null;
+      let strategy: BearShadowBet['strategy'] | null = null;
+      let reason = '';
+
+      if (info.price < info.ema20 && info.ema20 < info.ema50 && info.rsi >= 45 && info.rsi <= 68) {
+        side = 'SHORT';
+        strategy = 'shortReject';
+        reason = `Rally into downtrend ceiling (RSI ${info.rsi.toFixed(0)})`;
+      } else if (info.price < info.ema20 && info.chg1h < -0.45 && info.rsi > 32) {
+        side = 'SHORT';
+        strategy = 'shortTrend';
+        reason = `Sliding below trend (${info.chg1h.toFixed(1)}% 1H)`;
+      } else if (info.rsi <= 34) {
+        side = 'BOUNCE';
+        strategy = 'bounceOversold';
+        reason = `Oversold dip (RSI ${info.rsi.toFixed(0)}) — quick bounce`;
+      } else if (info.rsi <= 44 && info.chg1h > 0.35) {
+        side = 'BOUNCE';
+        strategy = 'bouncePop';
+        reason = `Early bounce pop (+${info.chg1h.toFixed(1)}% 1H)`;
+      }
+
+      if (side && strategy) {
+        bear.shadowBets.unshift({
+          id: `sb_${Date.now()}_${sym}`,
+          symbol: sym,
+          side,
+          strategy,
+          entryPrice: info.price,
+          currentPrice: info.price,
+          targetPct: 2.0,
+          stopPct: 1.6,
+          reason,
+          openedAt: bear.lastScan,
+        });
+      }
+    }
+
+    // 4. Manage Active Bear Paper-Bank Slots ($25 each)
+    const keepSlots: BearSlot[] = [];
+    for (const slot of bear.slots) {
+      const info = prices[slot.symbol];
+      if (!info) { keepSlots.push(slot); continue; }
+      slot.currentPrice = info.price;
+      const rawPct = (info.price - slot.entryPrice) / slot.entryPrice;
+      const gainPct = slot.side === 'SHORT' ? -rawPct : rawPct;
+      const ageHrs = (Date.now() - new Date(slot.openedAt).getTime()) / 3600000;
+
+      const hitTarget = slot.side === 'SHORT' ? info.price <= slot.targetPrice : info.price >= slot.targetPrice;
+      const hitStop = slot.side === 'SHORT' ? info.price >= slot.stopPrice : info.price <= slot.stopPrice;
+      const timeOut = ageHrs >= 24;
+
+      if (hitTarget || hitStop || timeOut) {
+        const netPct = gainPct - 0.0025;
+        const exitVal = Math.max(0, slot.costUsd * (1 + netPct));
+        const pnlUsd = Number((exitVal - slot.costUsd).toFixed(2));
+        bear.cashUsd += exitVal;
+        bear.closed.unshift({
+          symbol: slot.symbol.replace('/USDT', ''),
+          side: slot.side,
+          strategy: slot.strategy,
+          openedAt: slot.openedAt,
+          closedAt: bear.lastScan,
+          pnlUsd,
+          returnPct: Number((netPct * 100).toFixed(1)),
+          note: hitTarget ? 'Hit profit target!' : hitStop ? 'Safety stop triggered' : '24h time exit',
+        });
+      } else {
+        keepSlots.push(slot);
+      }
+    }
+    bear.slots = keepSlots;
+
+    // 5. Open a Real Paper-Bank Bet ($25) only on High-Trust Setups
+    if (bear.slots.length < bear.maxSlots && bear.cashUsd >= bear.slotSizeUsd) {
+      for (const sb of bear.shadowBets) {
+        if (bear.slots.some(s => s.symbol === sb.symbol)) continue;
+        const trust = bear.weights[sb.strategy];
+        if (trust >= 52) {
+          bear.cashUsd -= bear.slotSizeUsd;
+          const targetPrice = sb.side === 'SHORT' ? sb.entryPrice * 0.972 : sb.entryPrice * 1.028;
+          const stopPrice = sb.side === 'SHORT' ? sb.entryPrice * 1.02 : sb.entryPrice * 0.98;
+          bear.slots.unshift({
+            id: `bs_${Date.now()}`,
+            symbol: sb.symbol,
+            side: sb.side,
+            strategy: sb.strategy,
+            entryPrice: sb.entryPrice,
+            currentPrice: sb.entryPrice,
+            targetPrice,
+            stopPrice,
+            costUsd: bear.slotSizeUsd,
+            reason: sb.reason,
+            openedAt: bear.lastScan,
+          });
+          break;
+        }
+      }
+    }
+
+    // 6. Update Learning Curve & Plain-English Insights
+    bear.shadowHistory = bear.shadowHistory.slice(0, 60);
+    bear.closed = bear.closed.slice(0, 40);
+    if (closedAnyShadow || (!bear.learningCurve.length && bear.shadowHistory.length)) {
+      pushLearningPoint(bear.learningCurve, bear.shadowHistory);
+    }
+
+    const stratNames: Record<string, string> = {
+      shortTrend: 'Shorting drops',
+      shortReject: 'Shorting weak rallies',
+      bounceOversold: 'Buying deep dips',
+      bouncePop: 'Riding quick bounces',
+    };
+    const newInsights: string[] = [];
+    for (const k of Object.keys(stratNames)) {
+      const list = bear.shadowHistory.filter(h => h.strategy === k);
+      if (list.length >= 2) {
+        const w = list.filter(h => h.win).length;
+        const wr = Math.round((w / list.length) * 100);
+        newInsights.push(`${stratNames[k]}: ${wr}% wins (${w}/${list.length} practice bets) — trust ${bear.weights[k as keyof BearState['weights']]}/100.`);
+      }
+    }
+    if (newInsights.length) bear.insights = newInsights;
+    bear.lastSummary = `Checked ${bear.sightings.length} coins • ${bear.shadowBets.length} live practice bets running.`;
+
+    await saveBear(env, bear);
+    return bear;
+  } catch (err: any) {
+    bear.lastSummary = `Bear scan note: ${String(err?.message || err).slice(0, 70)}`;
+    await saveBear(env, bear);
+    return bear;
+  }
+}
+
 // --- SEPARATE $100 MOONSHOT HUNTER LAB (RugCheck + Wash-Trade Filter + 2x Moonbag) ---
 async function runHunterCycle(env: Env): Promise<HunterState> {
   const hunter = await loadHunter(env);
@@ -1275,6 +1668,104 @@ async function runHunterCycle(env: Env): Promise<HunterState> {
       }
     }
 
+    // --- HUNTER QUIET SHADOW LAB (Hidden Solana Practice — Never Touches $100 Bank) ---
+    const keepHShadows: HunterShadowBet[] = [];
+    let hClosedShadow = false;
+    for (const hs of hunter.shadowBets) {
+      try {
+        const res = await fetch(`https://api.dexscreener.com/latest/dex/pairs/${hs.chain}/${hs.pairAddress}`);
+        const data: any = await res.json();
+        const pair = data?.pair || data?.pairs?.[0];
+        const px = Number(pair?.priceUsd || hs.currentPrice);
+        hs.currentPrice = px;
+        if (px > hs.highestPrice) hs.highestPrice = px;
+        const pct = ((px - hs.entryPrice) / hs.entryPrice) * 100;
+        const ageHrs = (Date.now() - new Date(hs.openedAt).getTime()) / 3600000;
+
+        if (pct >= 25 || pct <= -18 || ageHrs >= 12) {
+          const win = pct > 2;
+          hunter.shadowHistory.unshift({
+            time: hunter.lastScan,
+            symbol: hs.symbol,
+            side: 'MOONSHOT',
+            strategy: hs.strategy,
+            returnPct: Number(pct.toFixed(1)),
+            win,
+            note: pct >= 25 ? 'Hit +25% practice win!' : pct <= -18 ? 'Dropped -18% (fast stop)' : `12h exit (${pct >= 0 ? '+' : ''}${pct.toFixed(0)}%)`,
+          });
+          hClosedShadow = true;
+        } else {
+          keepHShadows.push(hs);
+        }
+      } catch {
+        keepHShadows.push(hs);
+      }
+    }
+    hunter.shadowBets = keepHShadows;
+
+    // Live Solana Sightings & Open New Shadow Practice Bets (up to 5 active)
+    try {
+      const bRes = await fetch('https://api.dexscreener.com/token-boosts/top/v1').then(r => r.json()).catch(() => []);
+      const bList = Array.isArray(bRes) ? bRes.filter((b: any) => b.chainId === 'solana' && b.tokenAddress).slice(0, 6) : [];
+      const freshSightings: HunterSighting[] = [];
+      for (const item of bList) {
+        try {
+          const pRes = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${item.tokenAddress}`);
+          const pData: any = await pRes.json();
+          const pair = pData?.pairs?.[0];
+          if (!pair) continue;
+          const sym = String(pair.baseToken?.symbol || 'SOL').toUpperCase();
+          const px = Number(pair.priceUsd || 0);
+          const liq = Number(pair?.liquidity?.usd || 0);
+          const chg24 = Number(pair?.priceChange?.h24 || 0);
+          const buys = Number(pair?.txns?.h24?.buys || 0);
+          const sells = Number(pair?.txns?.h24?.sells || 0);
+          const buyRatio = sells > 0 ? buys / sells : buys;
+          const liqK = Math.round(liq / 1000);
+          let status = liq < 25000 ? 'Low liquidity' : buys <= sells ? 'More sellers' : 'Practicing';
+          freshSightings.push({ symbol: sym, price: px, chg24: Math.round(chg24), liqK, status });
+
+          if (hunter.shadowBets.length < 5 && px > 0 && liq >= 25000 && buys > sells && !hunter.shadowBets.some(s => s.tokenAddress === item.tokenAddress)) {
+            const strat = liq >= 100000 ? 'High-Liquidity Mover' : 'Early Momentum Mover';
+            hunter.shadowBets.unshift({
+              id: `hs_${Date.now()}_${sym}`,
+              chain: 'solana',
+              symbol: sym,
+              tokenAddress: item.tokenAddress,
+              pairAddress: pair.pairAddress,
+              entryPrice: px,
+              currentPrice: px,
+              highestPrice: px,
+              liqK,
+              buyRatio: Number(buyRatio.toFixed(2)),
+              strategy: strat,
+              openedAt: hunter.lastScan,
+            });
+          }
+        } catch {}
+      }
+      if (freshSightings.length) hunter.sightings = freshSightings.slice(0, 5);
+    } catch {}
+
+    hunter.shadowHistory = hunter.shadowHistory.slice(0, 60);
+    if (hClosedShadow || (!hunter.learningCurve.length && hunter.shadowHistory.length)) {
+      pushLearningPoint(hunter.learningCurve, hunter.shadowHistory);
+    }
+    if (hunter.shadowHistory.length >= 2) {
+      const hiLiq = hunter.shadowHistory.filter(h => h.strategy === 'High-Liquidity Mover');
+      const early = hunter.shadowHistory.filter(h => h.strategy === 'Early Momentum Mover');
+      const ins: string[] = [];
+      if (hiLiq.length) {
+        const w = hiLiq.filter(h => h.win).length;
+        ins.push(`Safer big-pool coins ($100k+): ${Math.round((w / hiLiq.length) * 100)}% wins (${w}/${hiLiq.length} practice bets).`);
+      }
+      if (early.length) {
+        const w = early.filter(h => h.win).length;
+        ins.push(`Smaller early movers ($25k-$100k): ${Math.round((w / early.length) * 100)}% wins (${w}/${early.length} practice bets).`);
+      }
+      if (ins.length) hunter.shadowInsights = ins;
+    }
+
     hunter.closed = hunter.closed.slice(0, 40);
     await saveHunter(env, hunter);
     return hunter;
@@ -1377,6 +1868,33 @@ function isAuthorized(request: Request, env: Env): boolean {
   return cookie.split(';').some(c => c.trim() === `sb_pin=${env.DASHBOARD_PIN}`);
 }
 
+function buildLearningChart(curve: number[], label: string): string {
+  if (curve.length < 2) {
+    const val = curve.length === 1 ? curve[0] : null;
+    return `<div style="background:#050810;border:1px solid #1e293b;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:12px;color:#94a3b8">
+      <div style="display:flex;justify-content:space-between"><strong>${label}</strong><span>${val !== null ? val + '% win rate' : 'Collecting first bets...'}</span></div>
+      <div style="margin-top:4px;font-size:11px">Chart draws automatically after 2+ practice bets finish.</div>
+    </div>`;
+  }
+  const coords = curve.map((v, i) => `${((i / (curve.length - 1)) * 280).toFixed(1)},${(54 - (Math.max(0, Math.min(100, v)) / 100) * 46).toFixed(1)}`);
+  const latest = curve[curve.length - 1];
+  const first = curve[0];
+  const diff = latest - first;
+  const stroke = latest >= 50 ? '#39ff14' : diff > 0 ? '#f59e0b' : '#ef4444';
+  const verdict = latest >= 55 ? 'Looking Good ↑' : diff > 5 ? 'Improving ↑' : diff < -5 ? 'Still Tuning ↓' : 'Steady →';
+  return `<div style="background:#050810;border:1px solid #1e293b;border-radius:12px;padding:10px 12px;margin:8px 0">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px">
+      <strong>${label}</strong>
+      <strong style="color:${stroke}">${latest}% wins • ${verdict}</strong>
+    </div>
+    <svg viewBox="0 0 280 60" style="width:100%;height:56px">
+      <line x1="0" y1="31" x2="280" y2="31" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+      <polyline fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(' ')}"/>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:10px;color:#64748b"><span>Earlier</span><span>50% dashed line</span><span>Now (${latest}%)</span></div>
+  </div>`;
+}
+
 function buildSparkline(points: Array<{ t: string; v: number }>): string {
   if (points.length < 2) return '';
   const vals = points.map(p => p.v);
@@ -1404,7 +1922,7 @@ function renderLoginScreen(error = false): string {
 </style></head><body>
 <div class="box">
   <div class="logo">$</div>
-  <h2 style="margin:0 0 6px">SwingBot v7</h2>
+  <h2 style="margin:0 0 6px">SwingBot v8</h2>
   <p style="color:#94a3b8;font-size:13px;margin:0">Enter Dashboard PIN</p>
   ${error ? '<p style="color:#f87171;font-size:13px">Incorrect PIN</p>' : ''}
   <form method="POST" action="/login">
@@ -1415,7 +1933,7 @@ function renderLoginScreen(error = false): string {
 }
 
 // --- 4-Tab Full-Screen PWA Dashboard (v6) ---
-function renderDashboard(env: Env, core: CoreState, hunter: HunterState, brain: BrainState, isPaper: boolean, livePrice: number | null): string {
+function renderDashboard(env: Env, core: CoreState, bear: BearState, hunter: HunterState, brain: BrainState, isPaper: boolean, livePrice: number | null): string {
   const pos = core.position;
   const bt = core.lastBacktest;
   const cfg = core.config;
@@ -1428,11 +1946,25 @@ function renderDashboard(env: Env, core: CoreState, hunter: HunterState, brain: 
   const coreWins = closedCore.filter(h => (h.pnlUsd || 0) > 0).length;
   const coreWinRate = closedCore.length ? Math.round((coreWins / closedCore.length) * 100) : 0;
 
+  // Bear Equity & Stats
+  const bearSlotsVal = bear.slots.reduce((sum, s) => {
+    const raw = (s.currentPrice - s.entryPrice) / s.entryPrice;
+    const gain = s.side === 'SHORT' ? -raw : raw;
+    return sum + Math.max(0, s.costUsd * (1 + gain));
+  }, 0);
+  const bearEquity = bear.cashUsd + bearSlotsVal;
+  const bearWins = bear.closed.filter(c => c.pnlUsd > 0).length;
+  const bearWinRate = bear.closed.length ? `${Math.round((bearWins / bear.closed.length) * 100)}%` : '—';
+  const bearShadowWins = bear.shadowHistory.filter(h => h.win).length;
+  const bearShadowWr = bear.shadowHistory.length ? Math.round((bearShadowWins / bear.shadowHistory.length) * 100) : 0;
+
   // Hunter Equity & Stats
   const hunterSlotsVal = hunter.slots.reduce((sum, s) => sum + s.qty * s.currentPrice, 0);
   const hunterEquity = hunter.cashUsd + hunterSlotsVal;
   const hunterWins = hunter.closed.filter(c => c.pnlUsd > 0).length;
   const hunterWinRate = hunter.closed.length ? `${Math.round((hunterWins / hunter.closed.length) * 100)}%` : '—';
+  const hunterShadowWins = hunter.shadowHistory.filter(h => h.win).length;
+  const hunterShadowWr = hunter.shadowHistory.length ? Math.round((hunterShadowWins / hunter.shadowHistory.length) * 100) : 0;
 
   // BTC Macro Strip
   let macroHtml = '';
@@ -1516,6 +2048,7 @@ function renderDashboard(env: Env, core: CoreState, hunter: HunterState, brain: 
   .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px; margin-bottom:14px; }
   .hero { background:linear-gradient(145deg,#0d1f18 0%,#101827 72%); border-color:#1c3d2a; }
   .hero-hunter { background:linear-gradient(145deg,#251042 0%,#101827 72%); border-color:#3b2063; }
+  .hero-bear { background:linear-gradient(145deg,#331116 0%,#101827 72%); border-color:#5c1d24; }
   .badge { display:inline-block; padding:4px 10px; border-radius:99px; font-size:11px; font-weight:700; }
   .paper { background:#1d4ed8; } .live { background:#059669; } .paused { background:#dc2626; } .purple { background:#7c3aed; }
   .chip { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; background:#050810; border:1px solid #334155; color:#cbd5e1; margin:2px 4px 2px 0; }
@@ -1532,7 +2065,7 @@ function renderDashboard(env: Env, core: CoreState, hunter: HunterState, brain: 
   input, select { width:100%; padding:10px; border-radius:10px; border:1px solid #334155; background:#050810; color:#fff; font-size:14px; margin-top:4px; }
   label { display:block; font-size:12px; color:var(--muted); margin-top:10px; }
   .tab-pane { display:none; } .tab-pane.active { display:block; }
-  .nav { position:fixed; bottom:0; left:0; right:0; background:rgba(5,8,16,0.96); backdrop-filter:blur(12px); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(4,1fr); padding:8px 4px calc(8px + env(safe-area-inset-bottom)); z-index:50; }
+  .nav { position:fixed; bottom:0; left:0; right:0; background:rgba(5,8,16,0.96); backdrop-filter:blur(12px); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr); padding:8px 4px calc(8px + env(safe-area-inset-bottom)); z-index:50; }
   .nav button { background:none; border:none; color:var(--muted); font-size:11px; font-weight:600; padding:6px 0; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; }
   .nav button.active { color:var(--neon); }
   .bar-bg { height:7px; background:#050810; border-radius:99px; overflow:hidden; margin:6px 0; }
@@ -1542,8 +2075,8 @@ function renderDashboard(env: Env, core: CoreState, hunter: HunterState, brain: 
 
 <!-- COMBINED TOP BAR -->
 <div class="topbar">
-  <span><strong style="color:#39ff14">$</strong> <strong>SwingBot v7</strong></span>
-  <span class="muted">Core: <strong style="color:#fff">$${currentEquity.toFixed(2)}</strong> • Hunter: <strong style="color:#c084fc">$${hunterEquity.toFixed(2)}</strong></span>
+  <span><strong style="color:#39ff14">$</strong> <strong>SwingBot v8</strong></span>
+  <span class="muted">Core <strong style="color:#fff">$${currentEquity.toFixed(0)}</strong> • Bear <strong style="color:#fb7185">$${bearEquity.toFixed(0)}</strong> • Hunter <strong style="color:#c084fc">$${hunterEquity.toFixed(0)}</strong></span>
 </div>
 <div id="toast"></div>
 
@@ -1597,6 +2130,84 @@ ${!kvBound ? `<div class="card" style="border-color:#f59e0b;background:#291d07;f
   </div>
 </div>
 
+<!-- TAB 2: BEAR DOWN-MARKET LAB (SHORTS & BOUNCES) -->
+<div id="tab-bear" class="tab-pane">
+  <div class="card hero-bear">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="muted" style="text-transform:uppercase;letter-spacing:0.8px;font-weight:700">Bear Down-Market Bot</span>
+      <span class="badge paused">SHORTS & BOUNCES</span>
+    </div>
+    <div style="font-size:34px;font-weight:800;margin:6px 0 2px">$${bearEquity.toFixed(2)}</div>
+    <div class="row"><span>Bank Bets / Cash</span><strong>${bear.slots.length}/${bear.maxSlots} • $${bear.cashUsd.toFixed(2)}</strong></div>
+    <div class="row"><span>Bank Track Record</span><strong>${bear.closed.length} closed (${bearWinRate} win)</strong></div>
+    <div class="row"><span>Hidden Practice Lab</span><strong>${bear.shadowHistory.length} graded (${bearShadowWr}% win)</strong></div>
+    ${buildLearningChart(bear.learningCurve, 'Learning Curve (Practice Win Rate)')}
+    <p class="muted" style="margin:6px 0 0">${bear.lastSummary}</p>
+    <div class="grid">
+      <button class="btn btn-warn" onclick="apiAction('/api/bear-scan')">Practice Now</button>
+      <button class="btn btn-sec" onclick="apiAction('/api/bear-reset', 'Reset Bear paper bank to $100?')">Reset Bank $100</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">What Bear Sees Live</h3>
+    ${bear.sightings.map(s => `
+      <div class="row">
+        <span><strong>${s.symbol}</strong> <span class="muted">$${s.price.toFixed(2)} • RSI ${s.rsi}</span></span>
+        <span class="chip ${s.signal.startsWith('SHORT') ? 'warn' : s.signal.startsWith('BOUNCE') ? 'ok' : ''}">${s.signal}</span>
+      </div>
+    `).join('') || '<p class="muted">Tap Practice Now for instant live readings.</p>'}
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">Active Paper Bank Bets (${bear.slots.length})</h3>
+    ${bear.slots.map(s => {
+      const raw = ((s.currentPrice - s.entryPrice) / s.entryPrice) * 100;
+      const pct = s.side === 'SHORT' ? -raw : raw;
+      const col = pct >= 0 ? '#39ff14' : '#f87171';
+      return `
+      <div style="padding:10px 0;border-bottom:1px solid rgba(51,65,85,0.6)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>${s.symbol.replace('/USDT','')} <span class="chip ${s.side === 'SHORT' ? 'warn' : 'ok'}">${s.side}</span></strong>
+          <strong style="color:${col}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</strong>
+        </div>
+        <p class="muted" style="margin:4px 0">${s.reason} • Entry $${s.entryPrice.toFixed(2)} → Now $${s.currentPrice.toFixed(2)}</p>
+        <div style="text-align:right"><button onclick="closeBearSlot('${s.id}')" style="background:#334155;border:none;color:#fff;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer">Close Bet</button></div>
+      </div>`;
+    }).join('') || '<p class="muted">No active bank bets yet — waiting for a high-trust setup.</p>'}
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h3 style="margin:0">Hidden Practice Bets (${bear.shadowBets.length})</h3>
+      <span class="chip">No Bank Risk</span>
+    </div>
+    ${bear.shadowBets.map(sb => {
+      const raw = ((sb.currentPrice - sb.entryPrice) / sb.entryPrice) * 100;
+      const pct = sb.side === 'SHORT' ? -raw : raw;
+      const col = pct >= 0 ? '#39ff14' : '#f87171';
+      return `
+      <div class="row">
+        <span><strong>${sb.symbol.replace('/USDT','')}</strong> <span class="chip ${sb.side === 'SHORT' ? 'warn' : 'ok'}">${sb.side}</span><br><span class="muted">${sb.reason}</span></span>
+        <strong style="color:${col}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</strong>
+      </div>`;
+    }).join('') || '<p class="muted">Opens hidden practice bets automatically every 15 min.</p>'}
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">What Bear Learned & Recent Wins/Losses</h3>
+    ${bear.insights.map(i => `<div style="font-size:13px;padding:5px 0;border-bottom:1px solid rgba(51,65,85,0.4);color:#e2e8f0">• ${i}</div>`).join('')}
+    <div style="margin-top:8px">
+    ${bear.shadowHistory.slice(0, 10).map(h => `
+      <div class="log-row ${h.win ? 'log-win' : 'log-loss'}">
+        <span><strong>${h.side} ${h.symbol}</strong><br><span class="muted">${h.note}</span></span>
+        <strong style="color:${h.win ? '#39ff14' : '#f87171'}">${h.returnPct >= 0 ? '+' : ''}${h.returnPct}%</strong>
+      </div>
+    `).join('') || '<p class="muted">Finished practice wins & losses appear here.</p>'}
+    </div>
+  </div>
+</div>
+
 <!-- TAB 2: HUNTER MOONSHOT LAB -->
 <div id="tab-hunter" class="tab-pane">
   <div class="card hero-hunter">
@@ -1607,9 +2218,11 @@ ${!kvBound ? `<div class="card" style="border-color:#f59e0b;background:#291d07;f
     <div style="font-size:34px;font-weight:800;margin:6px 0 2px">$${hunterEquity.toFixed(2)}</div>
     <div class="row"><span>Active Slots / Cash</span><strong>${hunter.slots.length}/${hunter.maxSlots} • $${hunter.cashUsd.toFixed(2)}</strong></div>
     <div class="row"><span>Audition Track Record</span><strong>${hunter.closed.length} closed (${hunterWinRate} win)</strong></div>
-    <p class="muted" style="margin:8px 0 0">${hunter.lastSummary}</p>
+    <div class="row"><span>Hidden Practice Lab</span><strong>${hunter.shadowHistory.length} graded (${hunterShadowWr}% win)</strong></div>
+    ${buildLearningChart(hunter.learningCurve, 'Hunter Learning Curve (Practice Win Rate)')}
+    <p class="muted" style="margin:6px 0 0">${hunter.lastSummary}</p>
     <div class="grid">
-      <button class="btn btn-purple" onclick="apiAction('/api/hunter-scan')">Scan Solana Now</button>
+      <button class="btn btn-purple" onclick="apiAction('/api/hunter-scan')">Practice & Scan Now</button>
       <button class="btn btn-sec" onclick="apiAction('/api/hunter-reset', 'Reset Hunter paper bankroll back to $100?')">Reset Paper $100</button>
     </div>
   </div>
@@ -1637,6 +2250,45 @@ ${!kvBound ? `<div class="card" style="border-color:#f59e0b;background:#291d07;f
         </div>
       </div>`;
     }).join('') || '<p class="muted">No active paper moonshots — tap Scan Solana Now.</p>'}
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">What Hunter Sees Live (Solana)</h3>
+    ${hunter.sightings.map(s => `
+      <div class="row">
+        <span><strong>${s.symbol}</strong> <span class="muted">Liq $${s.liqK}k • 24h ${s.chg24 >= 0 ? '+' : ''}${s.chg24}%</span></span>
+        <span class="chip ${s.status === 'Practicing' ? 'ok' : ''}">${s.status}</span>
+      </div>
+    `).join('') || '<p class="muted">Tap Practice & Scan Now for fresh Solana movers.</p>'}
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h3 style="margin:0">Hidden Practice Bets (${hunter.shadowBets.length})</h3>
+      <span class="chip">No Bank Risk</span>
+    </div>
+    ${hunter.shadowBets.map(hs => {
+      const pct = ((hs.currentPrice - hs.entryPrice) / hs.entryPrice) * 100;
+      const col = pct >= 0 ? '#39ff14' : '#f87171';
+      return `
+      <div class="row">
+        <span><strong>${hs.symbol}</strong> <span class="muted">($${hs.liqK}k liq)</span><br><span class="muted">${hs.strategy}</span></span>
+        <strong style="color:${col}">${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</strong>
+      </div>`;
+    }).join('') || '<p class="muted">Quietly tests Solana coins every 15 min without risking your $100.</p>'}
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">Hunter Practice Lessons & Wins/Losses</h3>
+    ${hunter.shadowInsights.map(i => `<div style="font-size:13px;padding:5px 0;border-bottom:1px solid rgba(51,65,85,0.4);color:#e2e8f0">• ${i}</div>`).join('')}
+    <div style="margin-top:8px">
+    ${hunter.shadowHistory.slice(0, 8).map(h => `
+      <div class="log-row ${h.win ? 'log-win' : 'log-loss'}">
+        <span><strong>${h.symbol}</strong> <span class="muted">(${h.strategy})</span><br><span class="muted">${h.note}</span></span>
+        <strong style="color:${h.win ? '#39ff14' : '#f87171'}">${h.returnPct >= 0 ? '+' : ''}${h.returnPct}%</strong>
+      </div>
+    `).join('') || '<p class="muted">Graded Solana practice bets show up here.</p>'}
+    </div>
   </div>
 
   <div class="card">
@@ -1701,7 +2353,7 @@ ${!kvBound ? `<div class="card" style="border-color:#f59e0b;background:#291d07;f
   <div class="card">
     <h3 style="margin:0 0 8px">System Health</h3>
     <div class="row"><span>Cloudflare KV Memory</span><strong style="color:${kvBound ? '#39ff14' : '#f59e0b'}">${kvBound ? 'Connected' : 'Not Bound'}</strong></div>
-    <div class="row"><span>Last 4H Cron</span><span class="muted">${core.lastRun.slice(0, 16).replace('T', ' ')} UTC</span></div>
+    <div class="row"><span>Last Auto Check (15m)</span><span class="muted">${core.lastRun.slice(0, 16).replace('T', ' ')} UTC</span></div>
     <div class="row"><span>Alert Channels</span><strong>${alertChannels}</strong></div>
   </div>
 
@@ -1763,9 +2415,10 @@ ${!kvBound ? `<div class="card" style="border-color:#f59e0b;background:#291d07;f
   </div>
 </div>
 
-<!-- 4-TAB BOTTOM NAV -->
+<!-- 5-TAB BOTTOM NAV -->
 <div class="nav">
   <button id="nav-core" class="active" onclick="switchTab('core')"><span>📊</span>Core</button>
+  <button id="nav-bear" onclick="switchTab('bear')"><span>🐻</span>Bear</button>
   <button id="nav-hunter" onclick="switchTab('hunter')"><span>🚀</span>Hunter</button>
   <button id="nav-market" onclick="switchTab('market')"><span>🔍</span>Market</button>
   <button id="nav-settings" onclick="switchTab('settings')"><span>⚙️</span>Settings</button>
@@ -1774,14 +2427,14 @@ ${!kvBound ? `<div class="card" style="border-color:#f59e0b;background:#291d07;f
 <script>
 function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3000); }
 function switchTab(name) {
-  ['core','hunter','market','settings'].forEach(t => {
+  ['core','bear','hunter','market','settings'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('active', t === name);
     document.getElementById('nav-' + t).classList.toggle('active', t === name);
   });
   localStorage.setItem('sb6_tab', name);
 }
 const saved = localStorage.getItem('sb6_tab');
-if (saved && ['core','hunter','market','settings'].includes(saved)) switchTab(saved);
+if (saved && ['core','bear','hunter','market','settings'].includes(saved)) switchTab(saved);
 
 async function apiAction(path, confirmMsg) {
   if (confirmMsg && !confirm(confirmMsg)) return;
@@ -1812,6 +2465,15 @@ async function boostTrade(amountUsd) {
   const data = await res.json();
   showToast(data.message || 'Done!');
   setTimeout(() => location.reload(), 700);
+}
+
+async function closeBearSlot(id) {
+  if (!confirm('Close this Bear paper bet at current price?')) return;
+  showToast('Closing bet...');
+  const res = await fetch('/api/bear-close', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+  const data = await res.json();
+  showToast(data.message || 'Closed!');
+  setTimeout(() => location.reload(), 650);
 }
 
 async function closeHunterSlot(id) {
@@ -1875,7 +2537,11 @@ function serveIconPng(): Response {
 
 export default {
   async scheduled(_event: ScheduledEvent, env: Env, ctx: ExecutionContext) {
-    ctx.waitUntil(Promise.all([runCoreCycle(env), runHunterCycle(env)]));
+    const now = new Date();
+    const runCoreNow = now.getUTCMinutes() < 15 && now.getUTCHours() % 4 === 0;
+    const tasks: Array<Promise<any>> = [runBearCycle(env), runHunterCycle(env)];
+    if (runCoreNow) tasks.push(runCoreCycle(env));
+    ctx.waitUntil(Promise.all(tasks));
   },
 
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -1891,7 +2557,7 @@ export default {
       if (url.pathname === '/manifest.json') {
         return new Response(
           JSON.stringify({
-            name: 'SwingBot v7',
+            name: 'SwingBot v8',
             short_name: 'SwingBot',
             start_url: '/',
             display: 'standalone',
@@ -1966,9 +2632,48 @@ export default {
         return Response.json({ message: 'Bot Brain reset to defaults!' });
       }
 
+      if (request.method === 'POST' && url.pathname === '/api/bear-scan') {
+        await runBearCycle(env);
+        return Response.json({ message: 'Bear live practice scan complete!' });
+      }
+
+      if (request.method === 'POST' && url.pathname === '/api/bear-reset') {
+        const fresh = structuredClone(DEFAULT_BEAR);
+        await saveBear(env, fresh);
+        return Response.json({ message: 'Bear bank reset to $100!' });
+      }
+
+      if (request.method === 'POST' && url.pathname === '/api/bear-close') {
+        const body: any = await request.json();
+        const bear = await loadBear(env);
+        const idx = bear.slots.findIndex(s => s.id === body.id);
+        if (idx >= 0) {
+          const slot = bear.slots[idx];
+          const raw = (slot.currentPrice - slot.entryPrice) / slot.entryPrice;
+          const gain = slot.side === 'SHORT' ? -raw : raw;
+          const exitVal = Math.max(0, slot.costUsd * (1 + gain));
+          const pnlUsd = Number((exitVal - slot.costUsd).toFixed(2));
+          bear.cashUsd += exitVal;
+          bear.slots.splice(idx, 1);
+          bear.closed.unshift({
+            symbol: slot.symbol.replace('/USDT', ''),
+            side: slot.side,
+            strategy: slot.strategy,
+            openedAt: slot.openedAt,
+            closedAt: new Date().toISOString(),
+            pnlUsd,
+            returnPct: Number((gain * 100).toFixed(1)),
+            note: 'Closed manually from phone.',
+          });
+          await saveBear(env, bear);
+          return Response.json({ message: `Closed ${slot.symbol.replace('/USDT','')} (${pnlUsd >= 0 ? '+' : ''}$${pnlUsd})` });
+        }
+        return Response.json({ message: 'Bet not found' });
+      }
+
       if (request.method === 'POST' && url.pathname === '/api/hunter-scan') {
         await runHunterCycle(env);
-        return Response.json({ message: 'Hunter Solana scan complete!' });
+        return Response.json({ message: 'Hunter Solana practice scan complete!' });
       }
 
       if (request.method === 'POST' && url.pathname === '/api/hunter-reset') {
@@ -2006,7 +2711,7 @@ export default {
       }
 
       if (request.method === 'POST' && url.pathname === '/api/test-alert') {
-        const channels = await sendAlert(env, 'Test alert from SwingBot v7!', { urgent: true, clickUrl: url.origin });
+        const channels = await sendAlert(env, 'Test alert from SwingBot v8!', { urgent: true, clickUrl: url.origin });
         return Response.json({ message: channels.length ? `Sent via ${channels.join(', ')}` : 'No alert secrets set' });
       }
 
@@ -2124,7 +2829,7 @@ export default {
         return Response.json({ message: 'All settings saved!' });
       }
 
-      const [core, hunter, brain] = await Promise.all([loadCore(env), loadHunter(env), loadBrain(env)]);
+      const [core, bear, hunter, brain] = await Promise.all([loadCore(env), loadBear(env), loadHunter(env), loadBrain(env)]);
       let livePrice: number | null = null;
       if (core.position) {
         try {
@@ -2133,7 +2838,7 @@ export default {
           livePrice = null;
         }
       }
-      return new Response(renderDashboard(env, core, hunter, brain, isPaper, livePrice), {
+      return new Response(renderDashboard(env, core, bear, hunter, brain, isPaper, livePrice), {
         headers: { 'Content-Type': 'text/html; charset=utf-8' },
       });
     } catch (err: any) {
